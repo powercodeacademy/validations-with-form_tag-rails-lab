@@ -1,7 +1,6 @@
 class AuthorsController < ApplicationController
-  def show
-    @author = Author.find(params[:id])
-  end
+  before_action :set_author, only: %i[show edit update]
+  def show; end
 
   def new
     @author = Author.new
@@ -17,12 +16,9 @@ class AuthorsController < ApplicationController
     end
   end
 
-  def edit
-    @author = Author.find(params[:id])
-  end
+  def edit; end
 
   def update
-    @author = Author.find(params[:id])
     if @author.update(author_params)
       redirect_to author_path(@author)
     else
@@ -34,5 +30,9 @@ class AuthorsController < ApplicationController
 
   def author_params
     params.permit(:name, :email, :phone_number)
+  end
+
+  def set_author
+    @author = Author.find(params[:id])
   end
 end

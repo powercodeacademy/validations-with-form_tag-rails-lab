@@ -1,7 +1,6 @@
 class PostsController < ApplicationController
-  def show
-    @post = Post.find(params[:id])
-  end
+  before_action :set_post, only: %i[show edit update]
+  def show;end
   def new
     @post = Post.new
   end
@@ -16,12 +15,9 @@ class PostsController < ApplicationController
     end
   end
 
-  def edit
-    @post = Post.find(params[:id])
-  end
+  def edit; end
 
   def update
-    @post = Post.find(params[:id])
     if @post.update(post_params)
       redirect_to post_path(@post)
     else
@@ -33,5 +29,9 @@ class PostsController < ApplicationController
 
   def post_params
     params.permit(:title, :category, :content)
+  end
+
+  def set_post
+    @post = Post.find(params[:id])
   end
 end
